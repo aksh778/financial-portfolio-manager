@@ -1,0 +1,35 @@
+<div class="dashboard" *ngIf="(data$ | async) as data">
+    <h2 class="dashboard-title">Financial Portfolio Dashboard</h2>
+
+    <section class="dashboard-metrics">
+        <div class="metric-card">
+            <h3>Total Portfolio Value</h3>
+            <p>{{ data?.performanceMetrics?.totalValue | currency:'INR' }}</p>
+        </div>
+        <div class="metric-card">
+            <h3>Total Gain</h3>
+            <p>{{ data?.performanceMetrics?.totalGain | currency:'INR' }}</p>
+        </div>
+        <div class="metric-card">
+            <h3>Return %</h3>
+            <p>{{ data?.performanceMetrics?.returnPercent | number:'1.1-2' }}%</p>
+        </div>
+    </section>
+
+    <section class="charts">
+        <div class="chart">
+            <h3>Asset Allocation</h3>
+            <canvas baseChart [data]="getPieChartConfig(data?.assetAllocation || [])" [type]="'pie'"></canvas>
+        </div>
+
+        <div class="chart">
+            <h3>Portfolio Performance vs Benchmark</h3>
+            <canvas baseChart [data]="getLineChartConfig(data?.marketTrends || [])" [type]="'line'"
+                [options]="lineChartOptions"></canvas>
+        </div>
+    </section>
+</div>
+
+<div *ngIf="(loading$ | async)" class="loading">
+    Loading dashboard data...
+</div>

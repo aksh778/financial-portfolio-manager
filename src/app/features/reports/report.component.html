@@ -1,0 +1,30 @@
+<div class="reports-container">
+    <h2>Investment Reports</h2>
+    <ng-container *ngIf="(investments$ | async) as investments; else noData">
+        <div class="report-table-wrapper" *ngIf="investments.length > 0; else noData">
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Asset Type</th>
+                        <th>Quantity</th>
+                        <th>Purchase Price (₹)</th>
+                        <th>Purchase Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let investment of investments">
+                        <td>{{ investment.assetType }}</td>
+                        <td>{{ investment.quantity }}</td>
+                        <td>{{ investment.purchasePrice | number: '1.2-2' }}</td>
+                        <td>{{ investment.purchaseDate | date }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </ng-container>
+
+
+    <ng-template #noData>
+        <div class="no-data">No investments found.</div>
+    </ng-template>
+</div>

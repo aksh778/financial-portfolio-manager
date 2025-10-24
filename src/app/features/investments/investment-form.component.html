@@ -1,0 +1,68 @@
+<div class="investment-form">
+    <h2 *ngIf="!reviewData">Add New Investment</h2>
+
+    <form [formGroup]="investmentForm" (ngSubmit)="submitForm()" *ngIf="!reviewData">
+        <div class="form-group">
+            <label for="assetType">Asset Type</label>
+            <select id="assetType" formControlName="assetType" [ngClass]="{
+        'is-invalid':
+          submitted && form['assetType'].invalid
+      }">
+                <option value="">Select Asset</option>
+                <option *ngFor="let type of assetTypes" [value]="type">{{ type }}</option>
+            </select>
+            <div class="error" *ngIf="submitted && form['assetType'].errors">
+                Asset Type is required.
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" formControlName="quantity" [ngClass]="{
+        'is-invalid':
+          submitted && form['quantity'].invalid
+      }" />
+            <div class="error" *ngIf="submitted && form['quantity'].errors">
+                <span *ngIf="form['quantity'].errors['required']">Quantity is required.</span>
+                <span *ngIf="form['quantity'].errors['min']">Quantity must be at least 1.</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="purchasePrice">Purchase Price (INR)</label>
+            <input type="number" id="purchasePrice" formControlName="purchasePrice" step="0.01" [ngClass]="{
+        'is-invalid':
+          submitted && form['purchasePrice'].invalid
+      }" />
+            <div class="error" *ngIf="submitted && form['purchasePrice'].errors">
+                <span *ngIf="form['purchasePrice'].errors['required']">Price is required.</span>
+                <span *ngIf="form['purchasePrice'].errors['min']">Price must be greater than 0.</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="purchaseDate">Purchase Date</label>
+            <input type="date" id="purchaseDate" formControlName="purchaseDate" [ngClass]="{
+        'is-invalid':
+          submitted && form['purchaseDate'].invalid
+      }" />
+            <div class="error" *ngIf="submitted && form['purchaseDate'].errors">
+                Purchase Date is required.
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit">Submit</button>
+    </form>
+
+    <!-- Review Section -->
+    <div *ngIf="reviewData" class="review-section">
+        <h3>Review Your Investment</h3>
+        <p><strong>Asset Type:</strong> {{ reviewData.assetType }}</p>
+        <p><strong>Quantity:</strong> {{ reviewData.quantity }}</p>
+        <p><strong>Purchase Price:</strong> {{ reviewData.purchasePrice | currency:'INR' }}</p>
+        <p><strong>Purchase Date:</strong> {{ reviewData.purchaseDate }}</p>
+
+        <button (click)="confirmSubmission()" class="btn-confirm">Confirm</button>
+        <button (click)="cancelReview()" class="btn-cancel">Cancel</button>
+    </div>
+</div>
